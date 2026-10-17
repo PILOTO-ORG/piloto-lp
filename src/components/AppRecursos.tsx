@@ -21,6 +21,7 @@ import {
   Boxes,
   LayoutDashboard,
   DollarSign,
+  ArrowUpRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -55,6 +56,8 @@ interface Recurso {
   icon: LucideIcon;
   descricao: string;
   emEvolucao?: boolean;
+  /** Página própria do módulo, quando ele tem uma (hoje só o QR Code). */
+  link?: { href: string; rotulo: string };
 }
 
 interface Grupo {
@@ -139,6 +142,7 @@ const GRUPOS: Grupo[] = [
         icon: QrCode,
         descricao:
           'A plaquinha de balcão que leva à avaliação no Google, ao Pix ou ao WhatsApp — e cujo destino você troca sem reimprimir nada, porque o papel aponta para a Piloto, não para o destino final.',
+        link: { href: 'https://display.piloto.life', rotulo: 'Conhecer o Display Piloto' },
       },
       {
         label: 'E-mail',
@@ -269,6 +273,15 @@ const AppRecursos = () => {
                       <p className="text-gray-300 text-sm leading-relaxed">
                         {recurso.descricao}
                       </p>
+                      {recurso.link && (
+                        <a
+                          href={recurso.link.href}
+                          className="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-blue-400 hover:text-blue-300"
+                        >
+                          {recurso.link.rotulo}
+                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                        </a>
+                      )}
                     </motion.div>
                   );
                 })}

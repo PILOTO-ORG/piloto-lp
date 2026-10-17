@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import Header from '../../components/Header';
 import HeroIntro from '../../components/HeroIntro';
 import AppRecursos from '../../components/AppRecursos';
+import DisplayPromo from '../../components/DisplayPromo';
 import Cases from '../../components/Cases';
 import HowItWorks from '../../components/HowItWorks';
 import SystemIntegrations from '../../components/SystemIntegrations';
@@ -66,6 +67,9 @@ const HomePage: React.FC = () => {
 
           {/* O produto */}
           <AppRecursos />
+
+          {/* O módulo QR Code tem landing própria: display.piloto.life */}
+          <DisplayPromo />
 
           {/* A prova */}
           <Reveal><Cases /></Reveal>
