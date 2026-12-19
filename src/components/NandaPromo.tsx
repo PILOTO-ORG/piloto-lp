@@ -8,7 +8,7 @@ const NandaPromo: React.FC = () => {
   }, []);
 
   return (
-    <section id="nanda" className="min-h-screen py-20 bg-gradient-to-br from-purple-900 to-purple-700 text-white relative overflow-hidden">
+    <section id="nanda" className="py-12 sm:py-20 bg-gradient-to-br from-purple-900 to-purple-700 text-white relative overflow-hidden">
       {/* Overlay com padrões decorativos */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-32 h-32 rounded-full border-4 border-white"></div>
@@ -29,7 +29,7 @@ const NandaPromo: React.FC = () => {
               <div className="bg-white w-10 h-10 rounded-full flex items-center justify-center">
                 <Bot className="w-5 h-5 text-purple-700" />
               </div>
-              <h3 className="text-xl font-semibold">Nanda</h3>
+              <p className="text-xl font-semibold">Nanda</p>
             </div>
 
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -42,7 +42,7 @@ const NandaPromo: React.FC = () => {
             <ul className="list-disc list-inside text-lg opacity-90 mb-8">
               <li><strong>Sem espera</strong>: respostas em segundos evitam desistências.</li>
               <li><strong>Escala sem contratação</strong>: cresça sem precisar ampliar a equipe.</li>
-              <li><strong>Vendas mais rápidas</strong>: um “olá” rápido pode fazer a diferença entre fechar ou perder um negócio.</li>
+              <li><strong>Vendas mais rápidas</strong>: um olá rápido pode fazer a diferença entre fechar ou perder um negócio.</li>
             </ul>
             
             {/* <div className="space-y-4 mb-8">
@@ -95,7 +95,7 @@ const NandaPromo: React.FC = () => {
                       <span className="text-white font-bold">NA</span>
                     </div>
                     <div>
-                      <h4 className="text-white font-medium">Chatbot Inteligente</h4>
+                      <p className="text-white font-medium">Chatbot Inteligente</p>
                     </div>
                   </div>
                   <div className="flex space-x-2">

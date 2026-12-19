@@ -20,20 +20,20 @@ const COMANDOS = [
 
 const HowItWorks = () => {
   return (
-    <section id="como-funciona" className="py-20 bg-white">
+    <section id="como-funciona" className="py-12 sm:py-20 bg-white">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center mb-16">
+        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
             Você fala, a Piloto executa
           </h2>
           <p className="text-lg sm:text-xl text-gray-600">
             O agente de IA se conecta à API do seu sistema e executa a tarefa a
-            partir de uma mensagem de texto ou de áudio — sem você abrir outra
+            partir de uma mensagem de texto ou de áudio, sem você abrir outra
             tela.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-16">
           <div className="bg-blue-50 p-6 sm:p-8 rounded-xl relative">
             <div className="absolute -top-3 -left-3 sm:-top-4 sm:-left-4 w-6 h-6 sm:w-8 sm:h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-sm sm:text-base">
               1
@@ -53,8 +53,8 @@ const HowItWorks = () => {
             <Database className="w-10 h-10 sm:w-12 sm:h-12 text-blue-600 mb-4 sm:mb-6" />
             <h3 className="text-xl font-semibold mb-4 text-blue-700">A IA interpreta</h3>
             <p className="text-gray-600">
-              O agente diz o que entendeu — o quê, para quando, quantos, onde —
-              e chama a API do sistema com esses dados.
+              O agente diz o que entendeu: o quê, para quando, quantos e onde.
+              Depois chama a API do sistema com esses dados.
             </p>
           </div>
 
@@ -82,13 +82,7 @@ const HowItWorks = () => {
                 key={comando}
                 className="bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-gray-200"
               >
-                <span className="text-gray-500 mr-1" aria-hidden="true">
-                  “
-                </span>
                 {comando}
-                <span className="text-gray-500 ml-1" aria-hidden="true">
-                  ”
-                </span>
               </li>
             ))}
           </ul>

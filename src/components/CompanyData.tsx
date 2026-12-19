@@ -36,12 +36,12 @@ const CompanyData = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
             <Item icon={Mail} label="E-mail">
-              <a href="mailto:luan@piloto.life" className="hover:text-blue-600">
+              <a href="mailto:luan@piloto.life" className="inline-block py-2 -my-1 hover:text-blue-700">
                 luan@piloto.life
               </a>
             </Item>
             <Item icon={Phone} label="Telefone">
-              <a href="tel:+5548998589586" className="hover:text-blue-600">
+              <a href="tel:+5548998589586" className="inline-block py-2 -my-1 hover:text-blue-700">
                 (48) 99858-9586
               </a>
             </Item>
@@ -53,10 +53,10 @@ const CompanyData = () => {
                 className="group block hover:text-blue-600"
               >
                 <span className="block">Rodovia Municipal Francisco Wollinger, 2037</span>
-                <span className="block">Areias do Meio — Governador Celso Ramos/SC</span>
+                <span className="block">Areias do Meio, Governador Celso Ramos/SC</span>
                 <span className="block">CEP 88196-192</span>
                 <span className="block mt-1 text-xs font-normal text-gray-500 group-hover:text-blue-600">
-                  Toque para abrir no mapa →
+                  Toque para abrir no mapa
                 </span>
               </a>
             </Item>

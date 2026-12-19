@@ -8,9 +8,9 @@ import { CLIENTES } from '../data/clientes';
 
 const Cases = () => {
   return (
-    <section className="py-20 bg-gray-50" id="clientes">
+    <section className="py-12 sm:py-20 bg-gray-50" id="clientes">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
             Quem já roda na Piloto
           </h2>
@@ -93,7 +93,7 @@ const Cases = () => {
                   href={caso.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center font-medium text-blue-600 hover:text-blue-800 transition-colors mt-auto"
+                  className="inline-flex items-center font-medium text-blue-700 hover:text-blue-900 transition-colors mt-auto py-2 -my-2"
                 >
                   {caso.urlLabel}
                   <ArrowUpRight className="ml-1 w-4 h-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ const Cases = () => {
           afirmação no presente que envelhece sozinha e ninguém sabe desde
           quando está errada.
         */}
-        <p className="max-w-6xl mx-auto mt-8 text-sm text-gray-500 text-center">
+        <p className="max-w-2xl mx-auto mt-8 text-sm text-gray-600 text-center">
           Números medidos nos sistemas em setembro e outubro de 2026, publicados
           com autorização de cada cliente.
         </p>

@@ -4,7 +4,7 @@ import { MessageSquare, Bot, Building } from 'lucide-react';
 
 const JamesPromo: React.FC = () => {
   return (
-    <section id="james" className="min-h-screen py-20 bg-gradient-to-br from-blue-900 to-blue-700 text-white relative overflow-hidden">
+    <section id="james" className="py-12 sm:py-20 bg-gradient-to-br from-blue-900 to-blue-700 text-white relative overflow-hidden">
       {/* Overlay com padrões decorativos */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-20 w-32 h-32 rounded-full border-4 border-white"></div>
@@ -25,7 +25,7 @@ const JamesPromo: React.FC = () => {
               <div className="bg-white w-10 h-10 rounded-full flex items-center justify-center">
                 <Bot className="w-5 h-5 text-blue-700" />
               </div>
-              <h3 className="text-xl font-semibold">James</h3>
+              <p className="text-xl font-semibold">James</p>
             </div>
 
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -43,7 +43,7 @@ const JamesPromo: React.FC = () => {
                   <MessageSquare className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-medium">Comandos Simples, Resultados Extraordinários</h4>
+                  <h3 className="font-medium">Comandos Simples, Resultados Extraordinários</h3>
                   <p className="opacity-80">Digite naturalmente em português e veja o James executar tarefas que levariam horas em apenas segundos.</p>
                 </div>
               </div>
@@ -53,7 +53,7 @@ const JamesPromo: React.FC = () => {
                   <Building className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-medium">Integração Sem Complicações</h4>
+                  <h3 className="font-medium">Integração Sem Complicações</h3>
                   <p className="opacity-80">Conecte-se instantaneamente a seus sistemas sem precisar de conhecimento técnico ou meses de implementação.</p>
                 </div>
               </div>
@@ -87,7 +87,7 @@ const JamesPromo: React.FC = () => {
                       <span className="text-white font-bold">JA</span>
                     </div>
                     <div>
-                      <h4 className="text-white font-medium">James - Automação via WhatsApp</h4>
+                      <p className="text-white font-medium">James - Automação via WhatsApp</p>
                     </div>
                   </div>
                   <div className="flex space-x-2">

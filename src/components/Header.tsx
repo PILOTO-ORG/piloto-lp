@@ -60,13 +60,25 @@ const Header = () => {
                 {secao.label}
               </a>
             ))}
+            <Link
+              to="/live"
+              className="text-gray-300 hover:text-blue-400 transition-colors"
+            >
+              Live commerce
+            </Link>
+            <Link
+              to="/bit"
+              className="text-gray-300 hover:text-blue-400 transition-colors"
+            >
+              Projeto bit
+            </Link>
             <button onClick={openPurchase} className="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition-colors">Teste grátis</button>
             <button onClick={openChat} className="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">Fale com a gente</button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-blue-200"
+            className="md:hidden text-blue-200 -mr-2 p-2"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isMenuOpen}
@@ -88,15 +100,29 @@ const Header = () => {
                   key={secao.href}
                   href={secao.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-gray-300 hover:text-blue-400 transition-colors"
+                  className="text-gray-300 hover:text-blue-400 transition-colors py-2"
                 >
                   {secao.label}
                 </a>
               ))}
               <Link
+                to="/live"
+                onClick={() => setIsMenuOpen(false)}
+                className="text-gray-300 hover:text-blue-400 transition-colors py-2"
+              >
+                Live commerce
+              </Link>
+              <Link
+                to="/bit"
+                onClick={() => setIsMenuOpen(false)}
+                className="text-gray-300 hover:text-blue-400 transition-colors py-2"
+              >
+                Projeto bit
+              </Link>
+              <Link
                 to="/parceiros"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-gray-300 hover:text-blue-400 transition-colors"
+                className="text-gray-300 hover:text-blue-400 transition-colors py-2"
               >
                 Parceiros
               </Link>

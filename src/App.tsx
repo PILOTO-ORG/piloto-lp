@@ -6,8 +6,11 @@ import James from './pages/james';
 import Fabricio from './pages/fabricio';
 import Luana from './pages/luana';
 import Parceiros from './pages/parceiros';
+import Bit from './pages/bit';
+import Live from './pages/live';
 import { trackPageView } from './utils/analytics';
 import { useLocation } from 'react-router-dom';
+import Seo from './seo/Seo';
 
 // Componente de rastreamento analytics
 const RouteChangeTracker: React.FC = () => {
@@ -24,6 +27,7 @@ const RouteChangeTracker: React.FC = () => {
 function App() {
   return (
     <Router>
+      <Seo />
       <Routes>
         <Route path="/" element={
           <>
@@ -59,6 +63,18 @@ function App() {
           <>
             <RouteChangeTracker />
             <Parceiros />
+          </>
+        } />
+        <Route path="/bit" element={
+          <>
+            <RouteChangeTracker />
+            <Bit />
+          </>
+        } />
+        <Route path="/live" element={
+          <>
+            <RouteChangeTracker />
+            <Live />
           </>
         } />
       </Routes>

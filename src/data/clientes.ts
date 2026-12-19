@@ -65,7 +65,7 @@ export const CLIENTES: Case[] = [
     logoAlt: 'Toca da Onça',
     titulo: 'Do cardápio digital à ficha técnica do prato',
     descricao:
-      'Cardápio público com pedido e dados de entrega — e, atrás dele, a operação inteira da casa no mesmo sistema: a ficha técnica de cada prato puxando baixa no estoque, a comanda, o caixa e o WhatsApp.',
+      'Cardápio público com pedido e dados de entrega. Atrás dele, a operação inteira da casa no mesmo sistema: a ficha técnica de cada prato puxando baixa no estoque, a comanda, o caixa e o WhatsApp.',
     entregas: [
       'Cardápio digital público, com pedido e dados de entrega',
       'Ficha técnica por prato, com baixa automática no estoque',
@@ -86,7 +86,7 @@ export const CLIENTES: Case[] = [
     logoAlt: 'Cunha Festas',
     titulo: 'O catálogo do site passou a ser o catálogo do sistema',
     descricao:
-      'O site mostrava um arquivo estático que envelhecia sozinho — ficava preso num recorte do acervo enquanto o sistema já tinha muito mais item ativo. Agora ele lê o catálogo pela API, e o que entra no sistema aparece no site.',
+      'O site mostrava um arquivo estático que envelhecia sozinho, preso num recorte do acervo enquanto o sistema já tinha muito mais item ativo. Agora ele lê o catálogo pela API, e o que entra no sistema aparece no site.',
     entregas: [
       'Catálogo do site servido pela API, sempre igual ao sistema',
       'WhatsApp como canal de orçamento, com histórico da conversa',

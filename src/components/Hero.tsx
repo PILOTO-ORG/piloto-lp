@@ -37,7 +37,7 @@ const images = [
   },
   {
     slug: 'legado',
-    alt: 'Legado: um gráfico circular dividido em três partes iguais — tempo, dinheiro e liberdade.',
+    alt: 'Legado: um gráfico circular dividido em três partes iguais: tempo, dinheiro e liberdade.',
   },
 ];
 
@@ -134,9 +134,17 @@ const Hero = memo(({ backgroundImage }: HeroProps) => {
             <button
               key={idx}
               onClick={() => setCurrent(idx)}
-              className={`w-3 h-3 rounded-full ${current === idx ? 'bg-blue-600' : 'bg-gray-300'} transition-colors`}
+              // O ponto continua com 12px, mas o BOTÃO tem 44px: a área de toque
+              // cresce por padding e o miolo colorido vem do <span>. Alvo de
+              // 12px é menor que a ponta do dedo e faz errar o slide.
+              className="p-4 -m-2.5 flex items-center justify-center"
               aria-label={`Ir para slide ${idx + 1}`}
-            />
+              aria-current={current === idx}
+            >
+              <span
+                className={`block w-3 h-3 rounded-full ${current === idx ? 'bg-blue-600' : 'bg-gray-300'} transition-colors`}
+              />
+            </button>
           ))}
         </div>
       </div>

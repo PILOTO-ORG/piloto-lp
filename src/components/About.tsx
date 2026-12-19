@@ -26,16 +26,16 @@ const objetivos = [
   {
     icon: Target,
     title: 'Soluções sob medida',
-    desc: 'Nada de software de prateleira: entendemos a dor específica da sua empresa e entregamos algo feito para ela.',
+    desc: 'Não vendemos software de prateleira. Entendemos a dor específica da sua empresa e entregamos algo feito para ela.',
   },
 ];
 
 const About = () => {
   return (
-    <section id="about" className="py-20 bg-gray-50">
+    <section id="about" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         {/* Intro */}
-        <div className="max-w-4xl mx-auto text-center mb-16">
+        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4 sm:mb-6">
             Sobre a Piloto
           </h2>
@@ -47,14 +47,14 @@ const About = () => {
           </p>
           <p className="text-base sm:text-lg text-gray-500">
             Nossa expertise vem de anos construindo ecossistemas de agentes de IA
-            integrados ao WhatsApp — com orquestração de múltiplos agentes, processos
-            em fila, assincronicidade e bases vetoriais — para atender leads e
+            integrados ao WhatsApp, com orquestração de múltiplos agentes, processos
+            em fila, assincronicidade e bases vetoriais, para atender leads e
             automatizar operações de ponta a ponta.
           </p>
         </div>
 
         {/* Objetivos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 sm:mb-16">
           {objetivos.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
@@ -74,8 +74,8 @@ const About = () => {
             <h3 className="text-2xl font-bold">Para quem é a Piloto</h3>
           </div>
           <p className="text-gray-300 text-lg">
-            Trabalhamos com médias empresas — geralmente com mais de 10 colaboradores
-            e faturamento acima de R$ 1 milhão por ano — que já sentem o peso dos
+            Trabalhamos com médias empresas, em geral com mais de 10 colaboradores
+            e faturamento acima de R$ 1 milhão por ano, que já sentem o peso dos
             processos manuais e querem escalar sem inflar a operação.
           </p>
         </div>

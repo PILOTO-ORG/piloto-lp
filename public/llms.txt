@@ -1,9 +1,9 @@
 # Piloto
 
-> A Piloto reúne a operação de médias empresas num app só — prospecção,
-> atendimento no WhatsApp, operação e financeiro — com agentes de IA que leem a
-> mensagem do cliente, dizem o que entenderam e redigem a resposta. Nada vira
-> pedido sem aprovação humana.
+> A Piloto reúne num sistema só a operação de médias empresas: prospecção,
+> atendimento no WhatsApp, operação e financeiro. Agentes de IA leem a mensagem
+> do cliente, dizem o que entenderam e redigem a resposta. A aprovação final é
+> sempre de uma pessoa.
 
 PILOTO LTDA, CNPJ 59.537.121/0001-10. Empresa brasileira com sede registrada em
 Biguaçu/SC e operação em Governador Celso Ramos/SC. Atividade: desenvolvimento e
@@ -17,9 +17,10 @@ luan@piloto.life.
 
 ## O produto
 
-- [app.piloto.life](https://app.piloto.life) — o aplicativo. A home é o login;
-  depois de entrar, é uma biblioteca de módulos que o cliente ativa conforme
-  usa. São 21 módulos no ar, em quatro grupos:
+- [app.piloto.life](https://app.piloto.life): o aplicativo. A home é o login;
+  depois de entrar, é uma biblioteca de módulos. Na implantação se escolhe
+  quais fazem sentido para a operação do cliente. São 21 módulos no ar, em
+  quatro grupos:
   - **Comercial**: Prospecção (base CNPJ da Receita Federal, hoje com o recorte
     de Santa Catarina), Aquisição & CRM, Orçamentos (com assinatura digital pelo
     gov.br), Licitações (contratos públicos do PNCP), Mapa (Google Places com
@@ -30,24 +31,36 @@ luan@piloto.life.
   - **Operação**: Marketplace & Estoque, Agenda & Reuniões (com transcrição e
     resumo), Tarefas & Kanban, Reservas por canal, Recursos e capacidade.
   - **Gestão**: Dashboard & Relatórios, Financeiro.
-- [Criar conta](https://app.piloto.life/register) — cadastro e teste gratuito.
+- [Criar conta](https://app.piloto.life/register): cadastro e teste gratuito.
 
 Integração com sistemas de terceiros (ERP, CRM, e-commerce) é feita **sob
 encomenda**, pela API do cliente, dentro do escopo de um projeto. Não existe
 conector de prateleira dentro do app.
 
+## Live commerce no Instagram
+
+- [Live commerce](https://www.piloto.life/live): ferramenta para loja que já
+  vende em transmissão ao vivo no Instagram. O comentário da cliente com o
+  número da peça vira item separado e reservado no estoque, e o link de
+  pagamento chega no direct dela ainda durante a transmissão. Confirmação,
+  pagamento e envio saem pela API oficial do WhatsApp. Planos de R$ 497 a
+  R$ 1.497 por mês, mais R$ 1.200 de implantação, sem comissão sobre a venda.
+  Este produto atende um porte menor do que o resto do app: loja de vestuário
+  acima do teto do MEI, não necessariamente com faturamento acima de R$ 1
+  milhão por ano.
+
 ## Clientes em operação
 
-- [Toca da Onça](https://toca.piloto.life) — restaurante. Cardápio público com
+- [Toca da Onça](https://toca.piloto.life): restaurante. Cardápio público com
   pedido pelo celular, entrega marcada no mapa, Kanban na cozinha, PDV e
   estoque.
-- [Cunha Festas](https://cunhafestas.com.br) — locação de móveis e decoração
+- [Cunha Festas](https://cunhafestas.com.br): locação de móveis e decoração
   para festas. Catálogo do site servido pela API do sistema, orçamento pelo
   WhatsApp com briefing extraído da conversa por IA.
-- Itaway Ecotours — ecoturismo. Agregador de reservas de oito canais (Bokun,
-  GetYourGuide, Viator, Airbnb, Civitatis, Klook, site e balcão) numa fila só,
-  com e-mail como canal classificado por IA. Sistema interno, sem acesso
-  público.
+- [Itaway Ecotours](https://pt.itawayecotours.com/): ecoturismo. Agregador de
+  reservas de oito canais (Bokun, GetYourGuide, Viator, Airbnb, Civitatis,
+  Klook, site e balcão) numa fila só, com e-mail como canal classificado por
+  IA.
 
 ## Agentes demonstrados no site
 
@@ -62,8 +75,6 @@ equipe.
   tom de voz treinado na própria conta.
 - [Fabricio](https://www.piloto.life/fabricio): compras. Compara orçamentos e
   negocia.
-- [Parceiros](https://www.piloto.life/parceiros): empresas e integrações
-  parceiras.
 
 ## Institucional
 

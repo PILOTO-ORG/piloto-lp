@@ -24,6 +24,42 @@ section[id] {
   }
 }
 
+/*
+  Indicador de foco de teclado.
+
+  O site NÃO estava sem foco: medido com Tab real em 09/10, o navegador já
+  desenhava o anel nativo (`outline: auto 1px`). O Tailwind não mexe em outline
+  no preflight. Isto aqui é melhoria, não conserto.
+
+  O que o anel nativo tem de ruim aqui: 1px é fino, e a cor é definida pelo
+  motor do navegador, então muda de máquina para máquina e não tem relação com
+  a marca. Sobre o azul dos próprios botões ele quase some.
+
+  (Cuidado ao medir: `getComputedStyle(el, ':focus-visible')` sempre volta
+  vazio, porque o segundo argumento aceita pseudo-ELEMENTO e não pseudo-classe.
+  Foi assim que concluí errado, na primeira passada, que não havia foco nenhum.
+  O jeito certo é focar de verdade com Tab e ler o computed do activeElement.)
+
+  :focus-visible (e não :focus) para o anel não aparecer no clique de mouse, que
+  é o motivo pelo qual costumam remover o outline em primeiro lugar.
+
+  Dois anéis: o azul é a marca, e o halo branco por fora mantém contraste sobre
+  o azul dos botões, onde um anel azul sozinho sumiria.
+*/
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85);
+}
+
+/* Sobre fundo claro o anel branco some; ali basta o azul. */
+.bg-white :focus-visible,
+.bg-gray-50 :focus-visible,
+.bg-gray-100 :focus-visible {
+  box-shadow: none;
+}
+
 /* Definições de animações keyframes */
 @keyframes pulse-highlight {
   0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.6); }

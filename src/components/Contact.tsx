@@ -10,7 +10,7 @@ import { Calendar, MessageCircle, Mail } from 'lucide-react';
 
 const Contact = () => {
   return (
-    <section id="contato" className="py-20 bg-gray-50">
+    <section id="contato" className="py-12 sm:py-20 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
@@ -38,7 +38,7 @@ const Contact = () => {
               href="https://wa.me/5548998589586?text=Ol%C3%A1%21%20Estou%20entrando%20em%20contato%20atrav%C3%A9s%20do%20site."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-full font-medium transition-colors"
+              className="w-full bg-green-700 hover:bg-green-800 text-white py-3 px-6 rounded-full font-medium transition-colors"
             >
               (48) 99858-9586
             </a>

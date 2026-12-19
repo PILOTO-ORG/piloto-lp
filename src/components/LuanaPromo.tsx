@@ -8,7 +8,7 @@ const LuanaPromo: React.FC = () => {
   }, []);
 
   return (
-    <section id="luana" className="min-h-screen py-20 bg-gradient-to-br from-pink-600 to-purple-600 text-white relative overflow-hidden">
+    <section id="luana" className="py-12 sm:py-20 bg-gradient-to-br from-pink-600 to-purple-600 text-white relative overflow-hidden">
       {/* Elementos decorativos */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-16 left-16 w-32 h-32 rounded-full border-4 border-white"></div>
@@ -30,7 +30,7 @@ const LuanaPromo: React.FC = () => {
               <div className="bg-white w-10 h-10 rounded-full flex items-center justify-center">
                 <Instagram className="w-5 h-5 text-pink-600" />
               </div>
-              <h3 className="text-xl font-semibold">Luana</h3>
+              <p className="text-xl font-semibold">Luana</p>
             </div>
 
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -47,7 +47,7 @@ const LuanaPromo: React.FC = () => {
                   <Image className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-medium">Posts Automáticos</h4>
+                  <h3 className="font-medium">Posts Automáticos</h3>
                   <p className="opacity-80">Gere publicações criativas com um clique, no estilo da sua conta.</p>
                 </div>
               </div>
@@ -57,7 +57,7 @@ const LuanaPromo: React.FC = () => {
                   <Instagram className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-medium">Respostas de Direct</h4>
+                  <h3 className="font-medium">Respostas de Direct</h3>
                   <p className="opacity-80">Atenda seus seguidores automaticamente em segundos, com fala natural.</p>
                 </div>
               </div>
@@ -67,7 +67,7 @@ const LuanaPromo: React.FC = () => {
                   <ChevronRight className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h4 className="font-medium">Tom de Voz Personalizado</h4>
+                  <h3 className="font-medium">Tom de Voz Personalizado</h3>
                   <p className="opacity-80">Treinada nos seus posts para manter sua identidade em cada interação.</p>
                 </div>
               </div>

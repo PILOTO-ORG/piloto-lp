@@ -81,7 +81,7 @@ const GRUPOS: Grupo[] = [
         label: 'Aquisição & CRM',
         icon: Users,
         descricao:
-          'Do lead descoberto ao cliente na carteira, numa fila só. Monta trilhas de contato e automações que iniciam a conversa e sabem continuar de onde parou — com campanhas e funil por etapa.',
+          'Do lead descoberto ao cliente na carteira, numa fila só. Monta trilhas de contato e automações que iniciam a conversa e sabem continuar de onde parou, com campanhas e funil por etapa.',
       },
       {
         label: 'Orçamentos',
@@ -99,7 +99,7 @@ const GRUPOS: Grupo[] = [
         label: 'Mapa',
         icon: MapPin,
         descricao:
-          'Prospecção pelo Google Places com rota real de visita — e, na mesma tela, as camadas públicas do terreno.',
+          'Prospecção pelo Google Places com rota real de visita. Na mesma tela, as camadas públicas do terreno.',
       },
       {
         label: 'LinkedIn',
@@ -111,7 +111,7 @@ const GRUPOS: Grupo[] = [
         label: 'Instagram',
         icon: Instagram,
         descricao:
-          'Cresce a conta seguindo quem é da região, mede quanto cada fonte rende de seguidor e recicla quem não retribui — com teto por dia e por hora no servidor, porque rajada é o que a plataforma corta.',
+          'Cresce a conta seguindo quem é da região, mede quanto cada fonte rende de seguidor e recicla quem não retribui. O teto por dia e por hora fica no servidor, porque rajada é o que a plataforma corta.',
       },
     ],
   },
@@ -123,7 +123,7 @@ const GRUPOS: Grupo[] = [
         label: 'WhatsApp',
         icon: Phone,
         descricao:
-          'Caixa de entrada em tempo real, com etiquetas, respostas rápidas, transcrição de áudio e Kanban. Liga o número pela Cloud API da Meta, em coexistência — sem tirar o WhatsApp do celular — ou por QR.',
+          'Caixa de entrada em tempo real, com etiquetas, respostas rápidas, transcrição de áudio e Kanban. Liga o número pela Cloud API da Meta, em coexistência (sem tirar o WhatsApp do celular), ou por QR.',
       },
       {
         label: 'Agentes',
@@ -141,7 +141,7 @@ const GRUPOS: Grupo[] = [
         label: 'QR Code',
         icon: QrCode,
         descricao:
-          'A plaquinha de balcão que leva à avaliação no Google, ao Pix ou ao WhatsApp — e cujo destino você troca sem reimprimir nada, porque o papel aponta para a Piloto, não para o destino final.',
+          'A plaquinha de balcão que leva à avaliação no Google, ao Pix ou ao WhatsApp. O destino você troca sem reimprimir nada, porque o papel aponta para a Piloto, e não para o destino final.',
         link: { href: 'https://display.piloto.life', rotulo: 'Conhecer o Display Piloto' },
       },
       {
@@ -222,9 +222,9 @@ const GRUPOS: Grupo[] = [
 
 const AppRecursos = () => {
   return (
-    <section className="py-20 bg-gray-900 text-white" id="recursos">
+    <section className="py-12 sm:py-20 bg-gray-900 text-white" id="recursos">
       <div className="container mx-auto px-4">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-16">
           <span className="inline-block text-sm font-semibold tracking-wide uppercase text-blue-400 mb-3">
             app.piloto.life
           </span>
@@ -233,7 +233,7 @@ const AppRecursos = () => {
             Não é uma lista de promessas: são os 21 módulos que estão no ar hoje,
             agrupados pelo momento do trabalho em que cada um entra. Na
             implantação a gente escolhe junto quais fazem sentido para a sua
-            operação — ninguém opera bem com mais tela do que consegue usar.
+            operação. Ninguém opera bem com mais tela do que consegue usar.
           </p>
         </div>
 
@@ -255,7 +255,7 @@ const AppRecursos = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-60px' }}
                       transition={{ duration: 0.35 }}
-                      className="h-full bg-gray-800 border border-gray-700 rounded-xl p-6 hover:border-blue-500 transition-colors"
+                      className="h-full bg-gray-800 border border-gray-700 rounded-xl p-5 sm:p-6 hover:border-blue-500 transition-colors"
                     >
                       <div className="flex items-center gap-3 mb-3">
                         <span className="bg-blue-600/20 text-blue-400 rounded-lg p-2 flex-shrink-0">

@@ -65,9 +65,9 @@ const SystemIntegrations = () => {
   ];
 
   return (
-    <section className="py-20 bg-white" id="integrations">
+    <section className="py-12 sm:py-20 bg-gray-50" id="integrations">
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto text-center mb-16">
+        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-6">
             Integração com o seu sistema, sob medida
           </h2>
@@ -77,20 +77,20 @@ const SystemIntegrations = () => {
             dentro do escopo do projeto.
           </p>
           <p className="text-base text-gray-500">
-            Não é conector de prateleira: não existe um botão no app que liga no
-            TOTVS sozinho. É trabalho de desenvolvimento, com prazo e escopo
+            Não é conector de prateleira. Não existe um botão no app que liga
+            no TOTVS sozinho: é trabalho de desenvolvimento, com prazo e escopo
             combinados antes.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {integrations.map((integration, index) => (
-            <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <div key={index} className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
               <div className="flex items-start justify-between gap-2 mb-4">
                 <h3 className="text-xl font-semibold text-blue-600">
                   {integration.category}
                 </h3>
-                <span className="inline-flex items-center text-xs font-medium text-gray-500 bg-gray-100 border border-gray-200 rounded-full px-2 py-0.5 flex-shrink-0">
+                <span className="inline-flex items-center text-xs font-medium text-gray-600 bg-gray-100 border border-gray-200 rounded-full px-2 py-0.5 flex-shrink-0">
                   <Wrench className="w-3 h-3 mr-1" aria-hidden="true" />
                   sob medida
                 </span>
@@ -117,7 +117,7 @@ const SystemIntegrations = () => {
         <div className="max-w-3xl mx-auto mt-14 text-center">
           <p className="text-gray-600 mb-6">
             Seu sistema não está na lista? Se ele tem API, dá para ligar. Conte
-            qual é e o que precisa acontecer entre ele e o seu WhatsApp — a
+            qual é e o que precisa acontecer entre ele e o seu WhatsApp. A
             resposta vem com prazo e escopo, não com promessa.
           </p>
           <a

@@ -43,13 +43,13 @@ const HeroIntro = () => {
             <span className="text-blue-400">na planilha.</span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-4 max-w-3xl">
+          <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-4 max-w-[46ch]">
             A Piloto reúne num sistema só o que hoje está espalhado entre
-            planilha, caderno e conversa solta — e põe agentes de IA para cuidar
+            planilha, caderno e conversa solta. E põe agentes de IA para cuidar
             do repetitivo, do primeiro contato ao fechamento do mês.
           </p>
 
-          <p className="text-base text-gray-400 mb-10 max-w-3xl">
+          <p className="text-base text-gray-400 mb-10 max-w-[52ch]">
             Começa importando a sua planilha: ela vira cadastro, e você confere o
             que entra antes de gravar.
           </p>
