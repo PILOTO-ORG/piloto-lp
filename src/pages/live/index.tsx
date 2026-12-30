@@ -1,13 +1,60 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-// Página /live, criada em 19/12/2026.
+import {
+  FaixaPreco,
+  MedidoDuracao,
+  MedidoExibicao,
+  MedidoFunil,
+  MockupConversa,
+  MockupStories,
+} from './visuais';
+
+// Página /live, criada em 19/12/2026 e reescrita no mesmo dia.
 //
-// MOLDURA: esta página vende uma ferramenta de live commerce para loja que JÁ
-// vende em live hoje, à mão, com caderno e print de Pix. Ela não vende "mais
-// vendas", vende "parar de perder pedido que já estava pedido". A diferença
-// importa porque a primeira é promessa que não se mede e a segunda é a conta
-// que o lojista faz sozinho na calculadora desta página.
+// MOLDURA: a loja fica ao vivo o dia inteiro, e por isso aparece sem depender
+// de alguém estar lá. Quem pergunta é atendido pela IA no WhatsApp, que
+// responde, reserva a peça e leva até o pagamento. A grade da transmissão se
+// monta com o estoque da loja, do preferido que puxa audiência ao encalhado
+// que precisa sair.
+//
+// ⛔ O QUE ESTA PÁGINA NÃO PODE VOLTAR A DIZER
+//
+// A primeira versão era "Sua live já vende, o caderno é que não dá conta": o
+// produto era o comentário da live virando pedido, e o alvo era só quem já faz
+// live grande. Duas coisas estavam erradas nisso.
+//
+// 1. Ler comentário de live automaticamente depende de Acesso Avançado da
+//    Meta, que NÃO está concedido. Era promessa indexada sem lastro. O que
+//    está ligado e provado em venda real (17/12/2026, com áudio, botões,
+//    imagem e portão de atendente humano) é a resposta no WhatsApp. A página
+//    fala disso, e a lista "o que a ferramenta não faz" assume o resto.
+//
+//    ⛔ E a lista NÃO pode acusar concorrente de gambiarra por fazer isso. Até
+//    19/12/2026 o `NAO_FAZ[0]` dizia "quem promete está rodando navegador
+//    logado na sua conta". É falso: a LiveCart publica os limites do fluxo
+//    dela (uma resposta privada por comentário, 7 dias em post e reel, na live
+//    só enquanto está no ar, comentário oculto fora), e esses quatro limites
+//    são os da resposta privada da API OFICIAL. Com navegador logado eles não
+//    existiriam. Era afirmação falsa sobre terceiro em página comercial no ar.
+//    De tabela, isso prova que o Acesso Avançado SAI, então vale pedir.
+//    Bench completo em `~/piloto-live/BENCH-CONCORRENTES-LIVE.md`.
+// 2. Escala de live só conversa com quem já faz live grande. A loja que ainda
+//    não faz lê aquilo e conclui que o produto não é para ela. O argumento que
+//    alcança as duas é estar visível sem estar presente.
+//
+// ⚠️ "24 horas" aqui é entrega de SERVIÇO, não propriedade automática. A
+// transmissão mais longa que a gente mediu foi de 7h22m39s em 19/12/2026, e
+// quando a chave do Instagram cai ela só volta com chave nova gerada no
+// aplicativo. Por isso manter no ar está no plano e aparece na lista do que a
+// ferramenta não faz, em vez de virar número bonito no hero.
+//
+// ⚠️ Esse número é PISO, não recorde fechado: a transmissão ainda estava de pé
+// quando foi medida (processo 470118, socket ESTAB para a Meta, 3.537 kbit/s,
+// 11,7 GB enviados). Por isso o texto diz "passou de 7 horas" e não um valor
+// cravado. Para atualizar, medir de novo DEPOIS que a transmissão cair. E
+// processo vivo não prova transmissão: o que prova é o contador do socket
+// andando, `ss -tnip` duas vezes com intervalo.
 //
 // POR QUE NÃO FOI FEITA DENTRO DE /luana
 //
@@ -28,27 +75,51 @@ import { Link } from 'react-router-dom';
 const WPP =
   'https://wa.me/5548998589586?text=' +
   encodeURIComponent(
-    'Olá! Vi a página de live commerce da Piloto e queria falar sobre a primeira live.',
+    'Olá! Vi a página de live commerce da Piloto e quero a promoção de R$ 100 até 31/12.',
   );
+
+// ⚠️ PROMOÇÃO COM DATA. Em 01/01/2027 esta oferta está VENCIDA e a página passa
+// a prometer o que não entrega. O prazo está num só lugar (PROMO.fim) de
+// propósito, e a página inteira lê daqui. Para encerrar, trocar PROMO.ativa
+// para false: o banner, o selo do nav e a seção somem juntos, e a seção de
+// oferta volta a ser a primeira live por nossa conta.
+//
+// ⛔ "Resultado" PRECISA ser medível, senão a garantia vira discussão. A
+// definição publicada é pedido que entra FORA do horário em que a loja atende,
+// que é a mesma régua que a oferta anterior já usava e sai do registro do
+// WhatsApp e do pedido, não da impressão de ninguém.
+const PROMO = {
+  ativa: true,
+  fim: '31 de dezembro de 2026',
+  preco: 100,
+  chamada: 'R$ 100 pelo primeiro mês, para qualquer loja que fechar até 31/12',
+  regras: [
+    'R$ 100 pelo primeiro mês inteiro do plano Pro, cobrados uma vez.',
+    'A implantação de R$ 1.200 não é cobrada em quem fechar dentro do prazo.',
+    'Vale para qualquer loja, de qualquer tamanho, em qualquer cidade.',
+    'Depois do primeiro mês, segue no preço do plano, e cancela quando quiser. Não há fidelidade e não há multa.',
+    'Se em 30 dias não entrar nenhum pedido fora do horário em que a sua loja atende, a Piloto devolve os R$ 100. Sem discussão e sem formulário.',
+  ],
+};
 
 const PASSOS = [
   {
     n: '1',
-    titulo: 'A cliente comenta',
+    titulo: 'A transmissão não para',
     corpo:
-      'Ela escreve "quero a 12 no M" no meio da live, como já faz hoje. Nada muda para quem assiste, e é isso que faz a ferramenta funcionar: ninguém precisa aprender nada.',
+      'A grade roda com o que você escolheu do seu estoque, cada peça com número na tela. Enquanto está no ar, o seu perfil aparece na frente da barra de stories de quem te segue. Não é alcance comprado, é posição.',
   },
   {
     n: '2',
-    titulo: 'O sistema separa a peça',
+    titulo: 'Quem vê, pergunta, e a IA responde',
     corpo:
-      'O comentário vira item identificado, com tamanho, e a peça sai do estoque na hora, reservada por 20 minutos. Se a peça era única, a próxima pessoa já vê esgotado em vez de comprar o que não existe.',
+      'O caminho para o WhatsApp está na transmissão e na bio. A pessoa manda o número da peça e recebe resposta na hora: preço, tamanho, se tem, quanto sai a entrega. Às duas da manhã também.',
   },
   {
     n: '3',
-    titulo: 'O link chega no direct dela',
+    titulo: 'A peça fica reservada e o pagamento sai',
     corpo:
-      'Ainda durante a live. O link abre um carrinho que continua enchendo a cada novo comentário dela, até ela fechar com Pix ou cartão. Confirmação, pagamento e envio saem depois pelo WhatsApp.',
+      'A IA segura a peça no estoque, manda o link de Pix ou cartão e confirma o pedido. Quando a pergunta sai do catálogo, ela para e chama você, com a conversa inteira do lado para você não começar do zero.',
   },
 ];
 
@@ -58,11 +129,11 @@ const PLANOS = [
     preco: 497,
     destaque: false,
     itens: [
-      'Comentário vira carrinho',
-      'Link de pagamento no direct',
-      'Até 4 lives por mês',
+      'Até 4 transmissões por mês',
+      'Atendimento por IA no WhatsApp',
+      'Link de pagamento na conversa',
       '1 operador',
-      'Relatório por live',
+      'Relatório por transmissão',
     ],
   },
   {
@@ -70,7 +141,8 @@ const PLANOS = [
     preco: 897,
     destaque: true,
     itens: [
-      'Lives ilimitadas',
+      'Transmissão contínua, mantida por nós',
+      'Grade montada com o seu estoque',
       'Reserva de estoque com peça única',
       'Funil completo de WhatsApp',
       'Recuperação de carrinho',
@@ -93,10 +165,11 @@ const PLANOS = [
 ];
 
 const NAO_FAZ = [
-  'Não traz gente nova para a sua live. Se hoje assistem 10 pessoas, amanhã continuam 10. O que muda é quantas das 10 viram pedido fechado.',
-  'Não responde no seu lugar. A ferramenta separa a peça e manda o link; conversa de cliente continua sendo com gente.',
-  'Não escolhe o que vender nem monta a vitrine. Grade, preço e peça são decisão da loja.',
-  'Não funciona depois que a live acaba. A regra é do Instagram, não nossa: a mensagem automática no direct só sai enquanto a transmissão está no ar. Por isso todo o pós-venda sai pelo WhatsApp.',
+  'Não lê o comentário da transmissão automaticamente. Isso depende do Acesso Avançado da Meta, que a Piloto ainda não tem, e enquanto não tiver a gente não finge que tem. Quem já conseguiu essa permissão responde o comentário por dentro da API, com os limites que a Meta impõe. Aqui a venda acontece no WhatsApp, e o caminho até ele fica na transmissão e na bio.',
+  'Não é um botão. A chave de transmissão do Instagram cai, e quando cai só volta com chave nova gerada no aplicativo. A mais longa que a gente mediu passou de 7 horas seguidas, e ainda estava no ar na hora da medição. Manter no ar é serviço que está no plano, não um interruptor que você liga e esquece.',
+  'Não compra audiência. A posição na barra de stories mostra a transmissão para quem já te segue, o dia inteiro, e isso é bastante. Mas quem não te segue continua sem te ver, e nenhuma ferramenta conserta isso sozinha.',
+  'Não inventa resposta. Preço, tamanho, disponibilidade e entrega a IA resolve, porque está no catálogo. Pergunta que sai dali ela não chuta: para e chama você, com a conversa inteira do lado.',
+  'Não escolhe o que vender. Quais peças entram na grade, por quanto e por quanto tempo cada uma fica no ar é decisão da loja. A ferramenta executa.',
 ];
 
 const brl = (n: number) =>
@@ -105,16 +178,14 @@ const brl = (n: number) =>
 /** A conta do lojista, com os números dele. Nada aqui é estimativa nossa. */
 const Calculadora: React.FC = () => {
   const [plano, setPlano] = React.useState(1);
-  const [lives, setLives] = React.useState(4);
-  const [pedidos, setPedidos] = React.useState(25);
+  const [pedidosHoje, setPedidosHoje] = React.useState(100);
   const [ticket, setTicket] = React.useState(180);
   const [margem, setMargem] = React.useState(45);
 
   const mensal = PLANOS[plano].preco;
   const porPedido = (ticket * margem) / 100;
   const pedidosNecessarios = porPedido > 0 ? Math.ceil(mensal / porPedido) : 0;
-  const porLive = lives > 0 ? pedidosNecessarios / lives : 0;
-  const pedidosHoje = lives * pedidos;
+  const porSemana = pedidosNecessarios / 4.3;
   const percentual = pedidosHoje > 0 ? (pedidosNecessarios / pedidosHoje) * 100 : 0;
 
   const campo = (
@@ -167,8 +238,7 @@ const Calculadora: React.FC = () => {
             ))}
           </div>
         </div>
-        {campo('Lives por mês', lives, setLives, 1, 20, 1)}
-        {campo('Pedidos por live hoje', pedidos, setPedidos, 0, 150, 5)}
+        {campo('Pedidos por mês hoje', pedidosHoje, setPedidosHoje, 0, 600, 10)}
         {campo('Ticket médio', ticket, setTicket, 50, 600, 10, 'R$')}
         {campo('Sua margem bruta', margem, setMargem, 15, 70, 1, '%')}
       </div>
@@ -188,28 +258,28 @@ const Calculadora: React.FC = () => {
           <p className="text-sm font-medium text-gray-600">
             pedidos a mais por mês, ou{' '}
             <strong className="text-[#1f5fa8]">
-              {porLive < 1 ? porLive.toFixed(1) : Math.ceil(porLive)}
+              {porSemana < 1 ? porSemana.toFixed(1) : Math.ceil(porSemana)}
             </strong>{' '}
-            por live
+            por semana
           </p>
         </div>
 
         {pedidosHoje > 0 ? (
           <p className="text-sm text-gray-600">
-            Você já faz <strong>{pedidosHoje}</strong> pedidos por mês nas lives. Os{' '}
+            A sua loja já faz <strong>{pedidosHoje}</strong> pedidos por mês. Os{' '}
             {pedidosNecessarios} de que a ferramenta precisa são{' '}
             <strong>{percentual.toFixed(0)}% a mais</strong> do que isso.
             {percentual <= 20 && (
               <>
                 {' '}
-                Numa live onde o comentário rola mais rápido do que alguém consegue anotar, esse é
-                o tamanho do que já se perde hoje.
+                Esse é mais ou menos o tamanho do que cabe nas horas em que a loja hoje está
+                fechada.
               </>
             )}
           </p>
         ) : (
           <p className="text-sm text-gray-600">
-            Coloque quantos pedidos a live rende hoje para ver o quanto isso representa.
+            Coloque quantos pedidos a loja faz hoje para ver o quanto isso representa.
           </p>
         )}
 
@@ -227,6 +297,17 @@ const Calculadora: React.FC = () => {
 const Live: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-gray-900">
+      {PROMO.ativa && (
+        <a
+          href="#promocao"
+          className="block bg-[#1f5fa8] text-center text-sm font-semibold text-white transition-colors hover:bg-[#194d87]"
+        >
+          <span className="container mx-auto block px-4 py-2.5">
+            {PROMO.chamada}. <span className="underline underline-offset-2">Ver as regras</span>
+          </span>
+        </a>
+      )}
+
       <header className="border-b border-gray-200">
         <nav className="container mx-auto flex items-center justify-between px-4 py-4">
           <Link to="/" className="flex items-center">
@@ -247,15 +328,16 @@ const Live: React.FC = () => {
         {/* Hero */}
         <section className="container mx-auto px-4 py-16 lg:py-24">
           <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#1f5fa8]">
-            Live commerce no Instagram
+            Live 24 horas no Instagram
           </p>
           <h1 className="max-w-4xl text-4xl font-bold leading-tight lg:text-5xl">
-            Sua live já vende. O caderno é que não dá conta.
+            A sua loja fica ao vivo o dia inteiro. Você não precisa estar lá.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-600">
-            A cliente comenta o número da peça, o sistema separa, reserva no estoque e manda o link
-            de pagamento no direct dela, ainda durante a transmissão. Ninguém anota nada, e nenhum
-            comentário rola para fora da tela levando uma venda junto.
+            Quem está ao vivo aparece na frente da barra de stories de quem te segue. Às duas da
+            manhã alguém vê a peça, pergunta o preço, e a resposta sai na hora pelo WhatsApp, com a
+            peça reservada e o link de pagamento. A grade da transmissão se monta com o seu estoque,
+            do preferido que puxa audiência ao encalhado que precisa sair.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
@@ -264,12 +346,42 @@ const Live: React.FC = () => {
               rel="noopener noreferrer"
               className="rounded-full bg-[#1f5fa8] px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#194d87]"
             >
-              Quero a primeira live por nossa conta
+              {PROMO.ativa ? `Começar por ${brl(PROMO.preco)}` : 'Quero a primeira live por nossa conta'}
             </a>
             <a href="#conta" className="text-sm font-semibold text-[#1f5fa8] hover:underline">
               Ver a conta primeiro
             </a>
           </div>
+
+          <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1fr_auto]">
+            <MockupStories />
+            <div className="flex min-w-0 gap-3">
+              <figure className="w-36 sm:w-44">
+                <img
+                  src="/images/live/grade-problema.webp"
+                  alt="Tela da transmissão com o texto: às 2h da manhã a loja está fechada"
+                  width={540}
+                  height={920}
+                  loading="eager"
+                  className="rounded-lg border border-gray-200 shadow-sm"
+                />
+              </figure>
+              <figure className="w-36 sm:w-44">
+                <img
+                  src="/images/live/grade-solucao.webp"
+                  alt="Tela da transmissão com o texto: ao vivo o dia inteiro"
+                  width={540}
+                  height={920}
+                  loading="eager"
+                  className="rounded-lg border border-gray-200 shadow-sm"
+                />
+              </figure>
+            </div>
+          </div>
+          <p className="mt-3 text-xs text-gray-500">
+            Quadros reais da grade de uma transmissão contínua. A grade da sua loja entra no lugar
+            destes, com as suas peças e o número de cada uma na tela.
+          </p>
         </section>
 
         {/* Como funciona */}
@@ -294,15 +406,72 @@ const Live: React.FC = () => {
         <section className="container mx-auto px-4 py-16">
           <h2 className="mb-4 text-2xl font-bold">O que a ferramenta conserta</h2>
           <p className="max-w-3xl text-gray-600">
-            Não é conversão. É a venda que já foi pedida e não foi atendida. Numa live com cem
-            pessoas assistindo e duzentos comentários, uma pessoa anotando código em caderno não dá
-            conta: o comentário sobe, a cliente desiste, e a peça segue no estoque. Depois vêm as
-            duas ou três horas de direct por direct, print de Pix por print de Pix, com uma parte
-            do carrinho morrendo no meio do caminho.
+            Não é alcance, é janela. Estar visível e estar disponível são duas contas diferentes, e
+            a maioria das lojas resolve a primeira e perde na segunda. Você posta, aparece, alguém
+            manda mensagem. Só que a mensagem chega às 22h40 e a resposta sai às 9h do dia seguinte.
+            Nesse intervalo a pessoa comprou em outro lugar, ou simplesmente passou a vontade.
           </p>
           <p className="mt-4 max-w-3xl text-gray-600">
-            A Piloto não inventou esse jeito de vender, e não quer mudá-lo. Quer tirar o caderno.
+            Isso não é falta de interesse do cliente, e também não se resolve contratando alguém
+            para dormir perto do celular. Se a transmissão fica no ar o tempo todo e quem pergunta é
+            atendido na hora, as horas em que a loja está fechada param de ser horas mortas.
           </p>
+          <p className="mt-4 max-w-3xl text-gray-600">
+            A segunda coisa é a arara. Peça parada há quatro meses não vende porque ninguém a vê,
+            não porque ninguém a quer: ela não aparece no feed, não entra em campanha e não vale
+            foto nova. Numa transmissão contínua isso inverte, porque a grade tem espaço para o
+            preferido que puxa a audiência e para o encalhado que precisa sair, pelo mesmo esforço.
+          </p>
+        </section>
+
+        {/* O que foi medido */}
+        <section id="medido" className="border-y border-gray-200 bg-gray-50">
+          <div className="container mx-auto px-4 py-16">
+            <h2 className="mb-3 text-2xl font-bold">O que foi medido</h2>
+            <p className="mb-10 max-w-3xl text-gray-600">
+              Os números abaixo saem de uma conta de varejo local que a Piloto opera, com pouco mais
+              de mil seguidores, lidos no Instagram em 19 de dezembro de 2026. Não é moda, e o
+              resultado da sua loja vai ser outro. Estão aqui porque são o que existe de medido, com
+              a parte boa e a parte ruim na mesma tela.
+            </p>
+            <div className="grid gap-10 lg:grid-cols-3">
+              <div className="rounded-xl border border-gray-200 bg-white p-6">
+                <h3 className="mb-5 text-base font-semibold">Quanta gente viu</h3>
+                <MedidoExibicao />
+              </div>
+              <div className="rounded-xl border border-gray-200 bg-white p-6">
+                <h3 className="mb-5 text-base font-semibold">Quanto virou conversa</h3>
+                <MedidoFunil />
+              </div>
+              <div className="rounded-xl border border-gray-200 bg-white p-6">
+                <h3 className="mb-5 text-base font-semibold">Quanto tempo ficou no ar</h3>
+                <MedidoDuracao />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* A conversa */}
+        <section className="container mx-auto px-4 py-16">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="mb-4 text-2xl font-bold">A parte que fecha a venda</h2>
+              <p className="mb-4 text-gray-600">
+                A transmissão traz a pessoa até a porta, e aí ela pergunta. Se a resposta sai no dia
+                seguinte, a vontade já passou. O atendimento responde na hora: preço, tamanho, se
+                tem, quanto sai a entrega, e já segura a peça no estoque enquanto a conversa anda.
+              </p>
+              <p className="mb-4 text-gray-600">
+                Quando a pergunta sai do catálogo, a IA para e chama você, com a conversa inteira do
+                lado para você não começar do zero. Ela não chuta.
+              </p>
+              <p className="text-sm text-gray-500">
+                Esse atendimento roda pela API oficial do WhatsApp e está em produção desde 17 de
+                dezembro de 2026, com áudio, botões, imagem e passagem para atendente humano.
+              </p>
+            </div>
+            <MockupConversa />
+          </div>
         </section>
 
         {/* Calculadora */}
@@ -321,11 +490,21 @@ const Live: React.FC = () => {
         {/* Planos */}
         <section className="container mx-auto px-4 py-16">
           <h2 className="mb-3 text-2xl font-bold">Planos</h2>
-          <p className="mb-10 max-w-3xl text-gray-600">
+          <p className="mb-4 max-w-3xl text-gray-600">
             Implantação de R$ 1.200, uma vez, com carga do catálogo, conexão do Instagram, treino da
             equipe e duas lives acompanhadas ao vivo por nós. Sem comissão sobre a venda, sem
             fidelidade.
           </p>
+          {PROMO.ativa && (
+            <p className="mb-10 max-w-3xl rounded-lg border border-[#1f5fa8]/30 bg-[#1f5fa8]/5 px-4 py-3 text-sm text-gray-700">
+              <b>Até {PROMO.fim}</b> estes preços não valem para o primeiro mês: quem fechar dentro
+              do prazo paga {brl(PROMO.preco)} pelo mês inteiro do Pro, sem implantação.{' '}
+              <a href="#promocao" className="font-semibold text-[#1f5fa8] hover:underline">
+                Ver as regras da promoção
+              </a>
+              .
+            </p>
+          )}
           <div className="grid gap-6 md:grid-cols-3">
             {PLANOS.map((p) => (
               <div
@@ -359,24 +538,91 @@ const Live: React.FC = () => {
           </div>
         </section>
 
+        {/* Onde a categoria não chega */}
+        <section className="container mx-auto px-4 py-16">
+          <h2 className="mb-3 text-2xl font-bold">O que ninguém mais está vendendo</h2>
+          <p className="mb-2 max-w-3xl text-gray-600">
+            Live commerce no Brasil já tem fornecedor, e eles fazem bem uma coisa: capturar o pedido
+            enquanto a live acontece. O que nenhum deles vende é a live que não acaba. Para todos,
+            a transmissão é um evento com hora marcada, e fora dessa hora a loja volta a ser um
+            perfil parado como qualquer outro.
+          </p>
+          <p className="mb-2 max-w-3xl text-gray-600">
+            A diferença não é de funcionalidade, é de posição. A loja que transmite das 20h às 21h
+            disputa a barra de stories com todo mundo nas outras 23 horas. A que fica no ar ocupa a
+            frente da fila o dia inteiro, inclusive na madrugada, que é quando a concorrência some.
+          </p>
+          <FaixaPreco />
+        </section>
+
         {/* A oferta */}
-        <section className="border-y border-gray-200 bg-[#1f5fa8]">
+        <section id="promocao" className="border-y border-gray-200 bg-[#1f5fa8]">
           <div className="container mx-auto px-4 py-16">
-            <h2 className="mb-4 text-2xl font-bold text-white">A primeira live é nossa</h2>
-            <p className="mb-6 max-w-2xl leading-relaxed text-blue-50">
-              A Piloto monta, acompanha a transmissão ao vivo do lado de cá e entrega o relatório do
-              que entrou. Se não aparecer pedido que você não teria pego no caderno, você não paga
-              nada e a gente vai embora. É a forma mais honesta de resolver essa conversa, porque
-              payback de slide ninguém precisa acreditar.
-            </p>
-            <a
-              href={WPP}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#1f5fa8] transition-colors hover:bg-blue-50"
-            >
-              Marcar a primeira live no WhatsApp
-            </a>
+            {PROMO.ativa ? (
+              <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+                <div>
+                  <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                    Até {PROMO.fim}
+                  </p>
+                  <h2 className="text-2xl font-bold text-white lg:text-3xl">
+                    O primeiro mês por {brl(PROMO.preco)}, e o dinheiro de volta se não funcionar.
+                  </h2>
+                  <p className="mt-5 max-w-xl leading-relaxed text-blue-50">
+                    A Piloto monta a grade com o seu estoque, põe a transmissão no ar, liga o
+                    atendimento no seu WhatsApp e acompanha do lado de cá. Se em 30 dias não entrar
+                    nenhum pedido fora do horário em que a sua loja atende, a gente devolve os{' '}
+                    {brl(PROMO.preco)}.
+                  </p>
+                  <p className="mt-4 max-w-xl leading-relaxed text-blue-50">
+                    É uma oferta de fim de ano, e ela existe porque payback de slide ninguém precisa
+                    acreditar. Um mês rodando na sua loja resolve a conversa melhor do que qualquer
+                    argumento desta página.
+                  </p>
+                  <a
+                    href={WPP}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-7 inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#1f5fa8] transition-colors hover:bg-blue-50"
+                  >
+                    Garantir por {brl(PROMO.preco)} no WhatsApp
+                  </a>
+                </div>
+                <div className="rounded-xl bg-white/10 p-6">
+                  <h3 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">
+                    As regras, inteiras
+                  </h3>
+                  <ul className="space-y-3">
+                    {PROMO.regras.map((r) => (
+                      <li key={r} className="flex gap-2.5 text-sm leading-relaxed text-blue-50">
+                        <span className="mt-1 shrink-0 text-white/50">·</span>
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-5 border-t border-white/20 pt-4 text-xs leading-relaxed text-blue-100">
+                    Não há letra miúda além desta lista. Se alguma regra aqui não estiver clara
+                    antes de você fechar, pergunte no WhatsApp e ela entra nesta página.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <h2 className="mb-4 text-2xl font-bold text-white">A primeira live é nossa</h2>
+                <p className="mb-6 max-w-2xl leading-relaxed text-blue-50">
+                  A Piloto monta a grade com o seu estoque, põe no ar, acompanha do lado de cá e
+                  entrega o relatório do que entrou. Se não aparecer pedido fora do horário em que a
+                  sua loja atende, você não paga nada e a gente vai embora.
+                </p>
+                <a
+                  href={WPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#1f5fa8] transition-colors hover:bg-blue-50"
+                >
+                  Marcar a primeira live no WhatsApp
+                </a>
+              </>
+            )}
           </div>
         </section>
 
@@ -398,10 +644,11 @@ const Live: React.FC = () => {
           <div className="container mx-auto px-4 py-16">
             <h2 className="mb-3 text-2xl font-bold">Por dentro</h2>
             <p className="mb-4 max-w-3xl text-gray-600">
-              A ferramenta lê os comentários pela API oficial do Instagram e responde pelo direct
-              pela mesma API, sem extensão de navegador e sem ninguém logado numa conta alheia. O
-              pós-venda sai pela API oficial do WhatsApp, a mesma que a Piloto já opera em produção
-              desde 17 de dezembro, com áudio, botões, imagem e passagem para atendente humano.
+              A transmissão vai ao ar pelo caminho oficial de live do Instagram, com a grade montada
+              a partir do seu catálogo. O atendimento sai pela API oficial do WhatsApp, a mesma que
+              a Piloto já opera em produção desde 17 de dezembro, com áudio, botões, imagem e
+              passagem para atendente humano. Nada aqui depende de extensão de navegador nem de
+              alguém logado numa conta alheia, e é por isso que a lista acima diz o que diz.
             </p>
             <p className="max-w-3xl text-gray-600">
               O estoque e o checkout são os mesmos módulos que a Piloto já roda para PDV e catálogo,
