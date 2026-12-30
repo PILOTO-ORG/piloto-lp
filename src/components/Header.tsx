@@ -13,8 +13,12 @@ import { Link } from 'react-router-dom';
 // "Afiliados" e aparentemente nada acontece. O link saiu; se o programa de
 // afiliados voltar, ele precisa de rota antes de voltar para cá.
 
+// "Leads de graça" aponta para a âncora #leads da própria home (LeadsPromo),
+// não direto para leads.piloto.life: o visitante lê o que é antes de sair do
+// site. Quem quiser ir direto clica no botão de dentro da seção.
 const SECOES = [
   { href: '#recursos', label: 'O app' },
+  { href: '#leads', label: 'Leads de graça' },
   { href: '#clientes', label: 'Clientes' },
   { href: '#como-funciona', label: 'Como funciona' },
   { href: '#contato', label: 'Contato' },

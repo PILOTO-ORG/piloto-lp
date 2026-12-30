@@ -4,6 +4,7 @@ import Header from '../../components/Header';
 import HeroIntro from '../../components/HeroIntro';
 import AppRecursos from '../../components/AppRecursos';
 import DisplayPromo from '../../components/DisplayPromo';
+import LeadsPromo from '../../components/LeadsPromo';
 import Cases from '../../components/Cases';
 import HowItWorks from '../../components/HowItWorks';
 import SystemIntegrations from '../../components/SystemIntegrations';
@@ -70,6 +71,12 @@ const HomePage: React.FC = () => {
 
           {/* O módulo QR Code tem landing própria: display.piloto.life */}
           <DisplayPromo />
+
+          {/* A vitrine de leads grátis tem landing própria: leads.piloto.life.
+              Vem logo depois do Display porque é a porta de entrada mais barata
+              que a Piloto tem: quem chega de busca por "lista de empresas" leva
+              a planilha e vira contato nosso sem passar por venda. */}
+          <Reveal><LeadsPromo /></Reveal>
 
           {/* A prova */}
           <Reveal><Cases /></Reveal>
