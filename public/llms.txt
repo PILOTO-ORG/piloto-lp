@@ -83,9 +83,13 @@ conector de prateleira dentro do app.
   quem respondeu foi uma máquina, vai um segundo toque curto pedindo falar com
   gente, com teto de dois toques no total. Recusa humana entra em lista de veto
   e encerra o domínio para sempre, inclusive para outras campanhas.
-- Números do próprio sistema da Piloto, medidos em 30/12/2026: 926.805 empresas
-  com domínio mapeado, 491.246 com porta verificada, 98.779 com canal de contato
-  apto, 82.946 conversas iniciadas, 218 retornos de 206 empresas.
+- Números do próprio sistema da Piloto, medidos em 30/12/2026 às 20h06: 926.805
+  empresas com domínio mapeado, 494.946 com porta verificada, 99.160 com canal
+  de contato apto, 84.636 formulários tentados e **39.377 com entrega
+  confirmada**, 218 retornos de 206 empresas. "Conversa iniciada" quer dizer
+  entrega confirmada, não tentativa: das 84.636 tentativas, 39.247 foram
+  recusadas pelo próprio formulário, 4.586 barradas por lista de veto e 1.395
+  caíram sem o site responder.
 - Cobrança: **sem mensalidade**, por comissão em três degraus, com o valor saindo
   do padrão de cada cliente. Contato verificado (e-mail e telefone reais de
   empresa que respondeu), lead trabalhado (pessoa respondeu com pergunta ou

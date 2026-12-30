@@ -125,10 +125,16 @@ export const ROTAS: MetaRota[] = [
     // ⚠️ A descrição carrega três números medidos. Quem atualizar a página
     // atualiza aqui junto: o Google serve esta frase por semanas, e número
     // defasado no resultado de busca é promessa que a página não cumpre mais.
+    //
+    // ⛔ O terceiro número nasceu ERRADO e foi corrigido no mesmo dia: dizia
+    // 82.946, que é o total de linhas de `demo.contato_envio` (tentativa
+    // recusada, barrada e caída incluídas), não conversa iniciada. Conversa
+    // iniciada é `veredito = 'enviado'`, medido em 39.377. Ver o bloco no topo
+    // de src/pages/prospeccao/index.tsx.
     path: '/prospeccao',
     title: 'Canais Abertos | Prospecção B2B pelo formulário do site | Piloto',
     description:
-      'A Piloto descobre empresas do seu recorte em base pública, acha o site e o formulário de contato de cada uma e escreve nele com a mensagem certa para aquele negócio. 926.805 empresas mapeadas, 98.779 canais verificados, 82.946 conversas iniciadas. Sem mensalidade: comissão por contato, por lead trabalhado ou por reunião agendada.',
+      'A Piloto descobre empresas do seu recorte em base pública, acha o site e o formulário de contato de cada uma e escreve nele com a mensagem certa para aquele negócio. 926.805 empresas mapeadas, 99.160 canais verificados, 39.377 conversas iniciadas com entrega confirmada. Sem mensalidade: comissão por contato, por lead trabalhado ou por reunião agendada.',
   },
 ];
 

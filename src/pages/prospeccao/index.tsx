@@ -16,10 +16,20 @@ import { Link } from 'react-router-dom';
 // 30/12/2026. Quem atualizar a página atualiza a data junto; número de dois dias
 // atrás apresentado como de hoje é mentira com cara de prova.
 //
+// ⛔⛔⛔ "CONVERSA INICIADA" É `veredito = 'enviado'`, E SÓ ISSO. A primeira
+// versão desta página, publicada e corrigida no mesmo dia, dizia 82.946
+// conversas iniciadas: esse era o total de LINHAS em `demo.contato_envio`, que
+// soma tentativa recusada, barrada e caída. Medido às 20h06 de 30/12/2026:
+// 84.636 linhas no total e 39.377 com entrega confirmada, ou seja o número
+// publicado inflava 2,1x justamente a métrica que o cliente vai usar para
+// decidir. Contar linha de fila como conversa é o erro mais fácil de cometer
+// aqui, porque a fila cresce sozinha e o painel fica bonito. A consulta certa
+// leva `WHERE veredito = 'enviado'`, sempre.
+//
 // ⛔ O QUE ESTA PÁGINA NÃO PODE TER, e é de propósito:
 //
-// 1. Taxa de conversão prometida. A medição honesta é 218 retornos em 82.946
-//    entregas de uma janela de DOIS dias (0,26%), e dela 15 foram pessoas. A
+// 1. Taxa de conversão prometida. A medição honesta é 218 retornos em 39.377
+//    entregas de uma janela de DOIS dias (0,55%), e dela 15 foram pessoas. A
 //    hipótese de trabalho é ~1%, mas hipótese não vai para página pública.
 //    Enquanto a janela não maturar, a página vende VOLUME e MECANISMO, não
 //    percentual.
@@ -32,8 +42,8 @@ const MEDIDO_EM = '30 de dezembro de 2026';
 
 const NUMEROS = [
   { valor: '926.805', rotulo: 'empresas com domínio mapeado a partir de base pública' },
-  { valor: '98.779', rotulo: 'canais de contato verificados, formulário por formulário' },
-  { valor: '82.946', rotulo: 'conversas iniciadas, sem custo de disparo por mensagem' },
+  { valor: '99.160', rotulo: 'canais de contato verificados, formulário por formulário' },
+  { valor: '39.377', rotulo: 'conversas iniciadas, sem custo de disparo por mensagem' },
 ];
 
 const DEGRAUS = [
