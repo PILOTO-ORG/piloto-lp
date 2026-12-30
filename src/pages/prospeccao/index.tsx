@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Funil from './Funil';
+import Exemplo from './Exemplo';
 
 // Subcategoria /prospeccao, criada em 30/12/2026.
 //
@@ -28,8 +30,9 @@ import { Link } from 'react-router-dom';
 //
 // ⛔ O QUE ESTA PÁGINA NÃO PODE TER, e é de propósito:
 //
-// 1. Taxa de conversão prometida. A medição honesta é 218 retornos em 39.377
-//    entregas de uma janela de DOIS dias (0,55%), e dela 15 foram pessoas. A
+// 1. Taxa de conversão prometida. A medição honesta é 218 retornos de 206
+//    empresas em 39.626 entregas de uma janela de DOIS dias (0,52% de empresas
+//    que responderam), e dela 34 foram respostas escritas por gente. A
 //    hipótese de trabalho é ~1%, mas hipótese não vai para página pública.
 //    Enquanto a janela não maturar, a página vende VOLUME e MECANISMO, não
 //    percentual.
@@ -38,12 +41,17 @@ import { Link } from 'react-router-dom';
 //    público, identidade declarada, uma submissão por empresa, recusa honrada
 //    para sempre), não decreta que isso é legal. Quem decreta é advogado.
 
-const MEDIDO_EM = '30 de dezembro de 2026';
+// ⚠️ UMA MEDIÇÃO SÓ PARA A PÁGINA INTEIRA, com hora. Os três números do herói, o
+// gráfico do funil e a nota de honestidade saem do MESMO instante. Misturar
+// instantes aqui produz contradição visível: às 20h06 havia 99.160 portas e
+// 39.377 entregas, às 20h32 havia 99.877 e 39.626, e um herói com o número das
+// 20h06 ao lado de um funil das 20h32 é a página se desmentindo sozinha.
+const MEDIDO_EM = '30 de dezembro de 2026, 17h32';
 
 const NUMEROS = [
   { valor: '926.805', rotulo: 'empresas com domínio mapeado a partir de base pública' },
-  { valor: '99.160', rotulo: 'canais de contato verificados, formulário por formulário' },
-  { valor: '39.377', rotulo: 'conversas iniciadas, sem custo de disparo por mensagem' },
+  { valor: '99.877', rotulo: 'canais de contato verificados, formulário por formulário' },
+  { valor: '39.626', rotulo: 'conversas iniciadas, sem custo de disparo por mensagem' },
 ];
 
 const DEGRAUS = [
@@ -234,12 +242,29 @@ const Prospeccao: React.FC = () => {
           </div>
         </section>
 
-        {/* O funil, degrau a degrau */}
+        {/* O funil desenhado, com a medição da nossa própria operação. Vem
+            ANTES do texto dos onze degraus de propósito: o gráfico mostra onde a
+            cadeia corta, e aí o texto explica cada corte. Na ordem inversa, o
+            leitor passa por onze parágrafos sem saber qual deles importa. */}
         <section className="container mx-auto px-4 py-16">
+          <h2 className="mb-3 text-2xl font-bold">Onde a cadeia corta</h2>
+          <p className="mb-8 max-w-3xl text-gray-300">
+            Este é o funil da operação da própria Piloto, medido no nosso banco.
+            Quase um milhão de empresas na entrada e duzentas e seis conversas na
+            saída: a conta só fecha porque cada degrau descarta o que não serve
+            antes de gastar o próximo, e o caro acontece no fim, com quem sobrou.
+          </p>
+          <Funil medidoEm={MEDIDO_EM} />
+        </section>
+
+        {/* O funil, degrau a degrau */}
+        <section className="border-t border-gray-800 bg-gray-800/30">
+          <div className="container mx-auto px-4 py-16">
           <h2 className="mb-3 text-2xl font-bold">Os onze degraus</h2>
           <p className="mb-10 max-w-3xl text-gray-300">
-            Cada degrau descarta o que não serve antes de gastar o próximo. É por
-            isso que a conta fecha: o caro acontece no fim, com quem sobrou.
+            O gráfico acima para no oitavo degrau, que é até onde o sistema
+            responde sozinho. Os onze descrevem a cadeia inteira, da base pública
+            à reunião.
           </p>
           <div className="grid gap-6 md:grid-cols-2">
             {DEGRAUS.map((d) => (
@@ -257,6 +282,21 @@ const Prospeccao: React.FC = () => {
               </div>
             ))}
           </div>
+          </div>
+        </section>
+
+        {/* O exemplo. Fica depois do mecanismo e antes do preço: quem leu como
+            funciona ainda não viu uma mensagem, e quem vai ver preço precisa já
+            ter visto. */}
+        <section className="container mx-auto px-4 py-16">
+          <h2 className="mb-3 text-2xl font-bold">Como fica, na prática</h2>
+          <p className="mb-8 max-w-3xl text-gray-300">
+            Todo mundo diz que escreve mensagem personalizada. O trabalho de
+            verdade acontece antes: o mesmo campo &ldquo;nome&rdquo; tem nome
+            diferente em cada plataforma, e errar o nome do campo não dá erro, dá
+            uma submissão aceita e jogada fora.
+          </p>
+          <Exemplo />
         </section>
 
         {/* A caixa de entrada */}
