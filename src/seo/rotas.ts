@@ -93,17 +93,42 @@ export const ROTAS: MetaRota[] = [
       'O bit é a frente de pesquisa quantitativa da Piloto: um aparato que reprova estratégia sem vantagem real, com Sharpe deflacionado, custo embutido e teste do próprio arnês. Inclui o registro do que ele reprovou.',
   },
   {
-    // Subcategoria do site, criada em 19/12/2026.
+    // Subcategoria do site, criada em 19/12/2026 e reescrita no mesmo dia.
     //
-    // A descrição fala do COMENTÁRIO que vira pedido, não de "vender mais", e
-    // isso é deliberado: a página inteira é construída sobre a conta que o
-    // lojista faz com os números dele (ver o comentário no topo de
-    // src/pages/live/index.tsx). Descrição que prometa faturamento aqui vira
-    // promessa indexada que o produto não sustenta.
+    // ⛔ A versão anterior indexava "Comentário vira pedido", e isso era uma
+    // promessa que o produto NÃO sustenta: ler comentário de live
+    // automaticamente depende de Acesso Avançado da Meta, que não está
+    // concedido. O que está ligado e provado em venda real (17/12, com áudio,
+    // botões, imagem e portão de atendente humano) é a resposta no WhatsApp.
+    // Título e descrição falam disso, e de nada além disso.
+    //
+    // A descrição também não promete faturamento: a página inteira é
+    // construída sobre a conta que o lojista faz com os números dele (ver o
+    // comentário no topo de src/pages/live/index.tsx).
+    // ⚠️ A descrição carrega a promoção de fim de ano, que VENCE em 31/12/2026.
+    // Em 01/01/2027 ela passa a indexar oferta morta. Quando `PROMO.ativa` em
+    // src/pages/live/index.tsx virar false, a frase da promoção sai daqui
+    // junto, senão o Google serve R$ 100 para uma página que não tem mais.
     path: '/live',
-    title: 'Live commerce no Instagram | Comentário vira pedido | Piloto',
+    title: 'Live 24 horas no Instagram | A loja que não fecha | Piloto',
     description:
-      'A cliente comenta o número da peça na sua live, o sistema separa, reserva no estoque e manda o link de pagamento no direct dela, durante a transmissão. Para loja de roupa que já vende em live e ainda anota no caderno.',
+      'A sua loja fica ao vivo o dia inteiro e o perfil aparece na frente da barra de stories. Quem pergunta de madrugada recebe resposta na hora pelo WhatsApp, com a peça reservada e o link de pagamento. Até 31/12 o primeiro mês sai por R$ 100, com devolução se não entrar pedido fora do horário da loja.',
+  },
+  {
+    // Subcategoria do site, criada em 30/12/2026.
+    //
+    // O título e a descrição falam de VOLUME e de MECANISMO, nunca de taxa de
+    // conversão nem de número de reuniões. A medição honesta na data era 218
+    // retornos em 82.946 entregas de uma janela de dois dias, e indexar
+    // percentual de janela imatura é publicar número que vai envelhecer errado.
+    //
+    // ⚠️ A descrição carrega três números medidos. Quem atualizar a página
+    // atualiza aqui junto: o Google serve esta frase por semanas, e número
+    // defasado no resultado de busca é promessa que a página não cumpre mais.
+    path: '/prospeccao',
+    title: 'Canais Abertos | Prospecção B2B pelo formulário do site | Piloto',
+    description:
+      'A Piloto descobre empresas do seu recorte em base pública, acha o site e o formulário de contato de cada uma e escreve nele com a mensagem certa para aquele negócio. 926.805 empresas mapeadas, 98.779 canais verificados, 82.946 conversas iniciadas. Sem mensalidade: comissão por contato, por lead trabalhado ou por reunião agendada.',
   },
 ];
 

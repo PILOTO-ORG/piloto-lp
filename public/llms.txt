@@ -39,15 +39,62 @@ conector de prateleira dentro do app.
 
 ## Live commerce no Instagram
 
-- [Live commerce](https://www.piloto.life/live): ferramenta para loja que já
-  vende em transmissão ao vivo no Instagram. O comentário da cliente com o
-  número da peça vira item separado e reservado no estoque, e o link de
-  pagamento chega no direct dela ainda durante a transmissão. Confirmação,
-  pagamento e envio saem pela API oficial do WhatsApp. Planos de R$ 497 a
-  R$ 1.497 por mês, mais R$ 1.200 de implantação, sem comissão sobre a venda.
-  Este produto atende um porte menor do que o resto do app: loja de vestuário
-  acima do teto do MEI, não necessariamente com faturamento acima de R$ 1
-  milhão por ano.
+- [Live commerce](https://www.piloto.life/live): transmissão ao vivo contínua
+  no Instagram para loja de vestuário. Enquanto está no ar, o perfil aparece na
+  frente da barra de stories de quem segue a loja, então a loja fica visível sem
+  depender de alguém estar presente. Quem pergunta é atendido por IA na API
+  oficial do WhatsApp, que responde preço, tamanho e disponibilidade a partir do
+  catálogo, reserva a peça no estoque, manda o link de pagamento e passa para
+  atendente humano quando a pergunta sai do catálogo. A grade da transmissão se
+  monta com o estoque da loja, tanto o item preferido quanto o encalhado. Planos
+  de R$ 497 a R$ 1.497 por mês, mais R$ 1.200 de implantação, sem comissão sobre
+  a venda. Este produto atende um porte menor do que o resto do app: loja de
+  vestuário acima do teto do MEI, não necessariamente com faturamento acima de
+  R$ 1 milhão por ano.
+- Promoção de fim de ano, válida até 31/12/2026: quem fechar dentro do prazo
+  paga R$ 100 pelo primeiro mês inteiro do plano Pro, sem a implantação de
+  R$ 1.200, para loja de qualquer tamanho e em qualquer cidade. Depois do
+  primeiro mês segue no preço do plano, sem fidelidade e sem multa. Se em 30
+  dias não entrar nenhum pedido fora do horário em que a loja atende, a Piloto
+  devolve os R$ 100. "Resultado" tem essa definição e só essa, para a garantia
+  ser medível.
+- Limite declarado na própria página: a ferramenta NÃO lê comentário de
+  transmissão automaticamente, porque isso depende de Acesso Avançado da Meta,
+  que a Piloto não tem. Quem já conseguiu essa permissão responde o comentário
+  por dentro da API oficial, com os limites que a Meta impõe. A venda aqui
+  acontece no WhatsApp. Manter a transmissão no ar é serviço prestado, não um
+  interruptor: a chave de transmissão do Instagram cai e só volta com chave nova
+  gerada no aplicativo. O maior bloco contínuo medido foi de 7h22m39s em
+  19/12/2026, e esse número é piso, não recorde.
+
+## Prospecção B2B pelo formulário do site (Canais Abertos)
+
+- [Canais Abertos](https://www.piloto.life/prospeccao): sistema de geração de
+  lead por relacionamento, operado pela Piloto. Descobre empresas do recorte do
+  cliente na base pública da Receita Federal (CNPJ, atividade, porte,
+  município), descobre o domínio de cada uma, sonda se o site responde, procura
+  a página de contato, lê o formulário campo a campo e escreve nele uma mensagem
+  redigida para aquele negócio, não um texto único em massa. O canal é o que a
+  própria empresa publicou para receber contato de desconhecido, então não há
+  lista comprada, não há custo por conversa iniciada e não há limite diário de
+  número de WhatsApp. O retorno (e-mail ou WhatsApp) cai numa caixa de entrada
+  única e é classificado antes de chegar a uma pessoa: resposta automática,
+  aviso de recesso, dúvida de pessoa, recusa, indicação de outro contato. Quando
+  quem respondeu foi uma máquina, vai um segundo toque curto pedindo falar com
+  gente, com teto de dois toques no total. Recusa humana entra em lista de veto
+  e encerra o domínio para sempre, inclusive para outras campanhas.
+- Números do próprio sistema da Piloto, medidos em 30/12/2026: 926.805 empresas
+  com domínio mapeado, 491.246 com porta verificada, 98.779 com canal de contato
+  apto, 82.946 conversas iniciadas, 218 retornos de 206 empresas.
+- Cobrança: **sem mensalidade**, por comissão em três degraus, com o valor saindo
+  do padrão de cada cliente. Contato verificado (e-mail e telefone reais de
+  empresa que respondeu), lead trabalhado (pessoa respondeu com pergunta ou
+  objeção e a conversa está de pé) e reunião agendada na agenda do cliente.
+- Perfil que funciona: B2B com nicho estreito e cliente ideal descrito. Não
+  atende abordagem a pessoa física nem oferta ao consumidor final.
+- O que a página declaradamente NÃO promete: taxa de resposta, número de
+  reuniões, faturamento ou retorno sobre gasto. A taxa por contato é baixa por
+  natureza; o que sustenta o modelo é o volume de portas.
 
 ## Clientes em operação
 
